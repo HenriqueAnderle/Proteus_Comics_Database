@@ -37,7 +37,7 @@ public class SerieModel implements Serializable{
 	private CategoriaEnum categoria;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_serie")
+    @JoinColumn(name = "id_editora")
 	private EditoraModel editora;
 	
 	@Column(name = "genero_serie")

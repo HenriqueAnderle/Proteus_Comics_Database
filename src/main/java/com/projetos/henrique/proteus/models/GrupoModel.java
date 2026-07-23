@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "grupo")
-public class GrupoModel extends Entidade implements Serializable{
+public class GrupoModel extends EntidadeModel implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 	

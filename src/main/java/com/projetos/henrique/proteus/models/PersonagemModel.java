@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "personagem")
-public class PersonagemModel extends Entidade implements Serializable {
+public class PersonagemModel extends EntidadeModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

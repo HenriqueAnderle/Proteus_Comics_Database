@@ -27,7 +27,8 @@ public class ArtistaEdicaoModel implements Serializable{
 	@Column(name = "id_artista_edicao")
 	private UUID idArtistaEdicao;
 	
-	@Column(name = "id_roteirista")
+	@ManyToOne
+	@JoinColumn(name = "id_artista")
 	private ArtistaModel artista;
 	
 	@Enumerated(EnumType.STRING)

@@ -23,7 +23,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "entidade")
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Entidade implements Serializable{
+public abstract class EntidadeModel implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 	

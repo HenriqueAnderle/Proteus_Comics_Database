@@ -31,7 +31,7 @@ public class PrimeiraAparicaoModel implements Serializable{
 	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_edicao_br")
-	private IssueModel primeiraAparicaoBr;
+	private EncardenacaoModel primeiraAparicaoBr;
 	
 	@Column(name = "data_primeira_aparicao")
 	private LocalDate dataPrimeiraAparicao;
@@ -52,11 +52,11 @@ public class PrimeiraAparicaoModel implements Serializable{
 		this.primeiraAparicao = primeiraAparicao;
 	}
 
-	public IssueModel getPrimeiraAparicaoBr() {
+	public EncardenacaoModel getPrimeiraAparicaoBr() {
 		return primeiraAparicaoBr;
 	}
 
-	public void setPrimeiraAparicaoBr(IssueModel primeiraAparicaoBr) {
+	public void setPrimeiraAparicaoBr(EncardenacaoModel primeiraAparicaoBr) {
 		this.primeiraAparicaoBr = primeiraAparicaoBr;
 	}
 
