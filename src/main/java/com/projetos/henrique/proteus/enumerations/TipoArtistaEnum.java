@@ -1,4 +1,4 @@
-package com.projetos.henrique.proteus.models;
+package com.projetos.henrique.proteus.enumerations;
 
 public enum TipoArtistaEnum {
 

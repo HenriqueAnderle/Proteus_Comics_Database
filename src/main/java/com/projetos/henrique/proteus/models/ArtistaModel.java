@@ -85,6 +85,4 @@ public class ArtistaModel implements Serializable{
 		this.dataObito = dataObito;
 	}
 	
-	
-	
 }

@@ -51,6 +51,4 @@ public class EditoraModel implements Serializable {
 		this.descricao = descricao;
 	}
 	
-	
-	
 }

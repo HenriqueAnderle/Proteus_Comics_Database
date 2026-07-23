@@ -106,7 +106,5 @@ public class EdicaoModel implements Serializable {
 	public void setArtistasEdicao(List<ArtistaEdicaoModel> artistasEdicao) {
 		this.artistasEdicao = artistasEdicao;
 	}
-
-	
 	
 }

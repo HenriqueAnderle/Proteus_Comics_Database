@@ -15,6 +15,7 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
+import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -37,8 +38,8 @@ public class Entidade implements Serializable{
 	@Column(name = "nome_original_entidade")
 	private String nomeOriginal;
 	
-	@Column(name = "licenciador_entidade")
 	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "id_licenciador")
 	private EditoraModel licenciador;
 	
 	@Column(name = "pais_entidade")
@@ -51,7 +52,8 @@ public class Entidade implements Serializable{
             inverseJoinColumns = @JoinColumn(name = "id_artista"))
 	private Set<ArtistaModel> artistas = new HashSet<>();
 	
-	@Column(name = "descricao_entidade", columnDefinition = "TEXT")
+	@Lob
+	@Column(name = "descricao_entidade")
 	private String descricao;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -121,7 +123,5 @@ public class Entidade implements Serializable{
 	public void setPrimeiraAparicaoModel(PrimeiraAparicaoModel primeiraAparicaoModel) {
 		this.primeiraAparicaoModel = primeiraAparicaoModel;
 	}
-	
-	
 	
 }

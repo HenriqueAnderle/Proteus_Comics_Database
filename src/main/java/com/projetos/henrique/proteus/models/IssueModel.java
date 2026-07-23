@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
@@ -22,15 +21,14 @@ public class IssueModel extends EdicaoModel implements Serializable {
             name = "issue_personagem",
             joinColumns = @JoinColumn(name = "id_issue"),
             inverseJoinColumns = @JoinColumn(name = "id_personagem"))
-	private Set<Personagem> personagens = new HashSet<>();
+	private Set<PersonagemModel> personagens = new HashSet<>();
 
-	public Set<Personagem> getPersonagens() {
+	public Set<PersonagemModel> getPersonagens() {
 		return personagens;
 	}
 
-	public void setPersonagens(Set<Personagem> personagens) {
+	public void setPersonagens(Set<PersonagemModel> personagens) {
 		this.personagens = personagens;
 	}
-
 	
 }

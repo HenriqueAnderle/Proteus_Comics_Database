@@ -3,6 +3,9 @@ package com.projetos.henrique.proteus.models;
 import java.io.Serializable;
 import java.util.UUID;
 
+import com.projetos.henrique.proteus.enumerations.CategoriaEnum;
+import com.projetos.henrique.proteus.enumerations.GeneroEnum;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,8 +14,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "serie")
 public class SerieModel implements Serializable{
 
 	private static final long serialVersionUID = 1L;
@@ -29,14 +34,14 @@ public class SerieModel implements Serializable{
 	private String descricao;
 	
 	@Column(name = "categoria_serie")
-	private Categoria categoria;
+	private CategoriaEnum categoria;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_serie")
 	private EditoraModel editora;
 	
 	@Column(name = "genero_serie")
-	private Genero genero;
+	private GeneroEnum genero;
 	
 	@Column(name = "pais_serie")
 	private String pais;
@@ -71,28 +76,12 @@ public class SerieModel implements Serializable{
 		this.descricao = descricao;
 	}
 
-	public Categoria getCategoria() {
-		return categoria;
-	}
-
-	public void setCategoria(Categoria categoria) {
-		this.categoria = categoria;
-	}
-
 	public EditoraModel getEditora() {
 		return editora;
 	}
 
 	public void setEditora(EditoraModel editora) {
 		this.editora = editora;
-	}
-
-	public Genero getGenero() {
-		return genero;
-	}
-
-	public void setGenero(Genero genero) {
-		this.genero = genero;
 	}
 
 	public String getPais() {
@@ -118,7 +107,21 @@ public class SerieModel implements Serializable{
 	public void setStatus(boolean status) {
 		this.status = status;
 	}
-	
-	
 
+	public CategoriaEnum getCategoria() {
+		return categoria;
+	}
+
+	public void setCategoria(CategoriaEnum categoria) {
+		this.categoria = categoria;
+	}
+
+	public GeneroEnum getGenero() {
+		return genero;
+	}
+
+	public void setGenero(GeneroEnum genero) {
+		this.genero = genero;
+	}
+	
 }

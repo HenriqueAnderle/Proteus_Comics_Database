@@ -6,9 +6,12 @@ import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -22,11 +25,15 @@ public class PrimeiraAparicaoModel implements Serializable{
 	@Column(name = "id_primeira_aparicao")
 	private UUID idPrimeiraAparicao;
 	
-	@Column()
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "id_edicao")
 	private IssueModel primeiraAparicao;
 	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "id_edicao_br")
 	private IssueModel primeiraAparicaoBr;
 	
+	@Column(name = "data_primeira_aparicao")
 	private LocalDate dataPrimeiraAparicao;
 
 	public UUID getIdPrimeiraAparicao() {
@@ -60,7 +67,5 @@ public class PrimeiraAparicaoModel implements Serializable{
 	public void setDataPrimeiraAparicao(LocalDate dataPrimeiraAparicao) {
 		this.dataPrimeiraAparicao = dataPrimeiraAparicao;
 	}
-	
-	
 
 }

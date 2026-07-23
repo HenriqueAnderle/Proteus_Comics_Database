@@ -3,6 +3,8 @@ package com.projetos.henrique.proteus.models;
 import java.io.Serializable;
 import java.util.UUID;
 
+import com.projetos.henrique.proteus.enumerations.TipoArtistaEnum;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,6 +12,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -32,7 +35,7 @@ public class ArtistaEdicaoModel implements Serializable{
 	private TipoArtistaEnum tipoArtista;
 	
 	@ManyToOne
-	@Column(name = "id_edicao")
+	@JoinColumn(name = "id_edicao")
 	private EdicaoModel edicao;
 
 	public UUID getIdArtistaEdicao() {
